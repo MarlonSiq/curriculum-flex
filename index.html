@@ -11,8 +11,18 @@
   <section class="editor">
     <div class="intro"><p class="eyebrow">PERFIL PROFISSIONAL</p><h1>Monte seu currículo</h1><p>Edite as informações, escolha as seções e adapte o conteúdo para cada vaga.</p></div>
     <details open class="panel"><summary>Dados pessoais</summary><div class="fields" id="personalFields"></div></details>
+    <details open class="panel appearance-panel"><summary>Aparência do PDF</summary>
+      <div class="appearance-grid">
+        <div class="field"><label for="fontFamily">Fonte</label><select id="fontFamily"><option value="helvetica">Arial / Helvetica</option><option value="times">Times New Roman</option><option value="courier">Courier</option></select></div>
+        <div class="field"><label for="fontSize">Texto principal: <output id="fontSizeValue">11 pt</output></label><input id="fontSize" type="range" min="9" max="14" step="0.5" value="11"></div>
+        <div class="field"><label for="marginSize">Margens</label><select id="marginSize"><option value="compact">Compactas</option><option value="normal" selected>Normais</option><option value="wide">Amplas</option></select></div>
+        <div class="field"><label for="sectionSpacing">Espaçamento</label><select id="sectionSpacing"><option value="compact">Compacto</option><option value="normal" selected>Normal</option><option value="wide">Amplo</option></select></div>
+        <div class="field full"><label for="colorTheme">Cores</label><select id="colorTheme"><option value="black">Preto e branco</option><option value="blue">Azul profissional</option><option value="gray">Cinza minimalista</option></select></div>
+      </div>
+      <p class="hint">A prévia é atualizada enquanto você ajusta. A exportação mantém texto selecionável e formato A4.</p>
+    </details>
     <section class="panel"><div class="panel-heading"><div><p class="eyebrow">VERSÃO ATUAL</p><h2 id="versionTitle">Meu currículo</h2></div><button id="renameBtn" class="text-btn">Renomear</button></div>
-      <div class="field file-name-field"><label for="fileName">Nome do arquivo PDF</label><input id="fileName" placeholder="Ex.: Curriculo_Marlon_Estagio_Web"></div>
+      <div class="field file-name-field"><label for="fileName">Nome do arquivo PDF</label><input id="fileName" placeholder="Ex.: Currículo_Marlon_Estagio_Web"></div>
       <div id="sections" class="sections"></div>
       <div class="add-row"><input id="newSectionName" placeholder="Nome da nova seção" aria-label="Nome da nova seção"><button id="addSectionBtn" class="secondary">+ Adicionar seção</button></div>
       <p class="hint">Use ↑ e ↓ para alterar a ordem. Seções ocultas não aparecem no PDF. Você pode editar o texto livremente.</p>
@@ -21,8 +31,8 @@
     <p id="status" class="status" aria-live="polite">Salvo neste navegador.</p>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </section>
-  <aside class="preview-area"><div class="preview-label"><span>PRÉVIA DO DOCUMENTO</span><span class="paper-note">A4 · texto selecionável</span></div><article id="preview" class="paper"></article><p class="hint">Para gerar o PDF, escolha “Salvar como PDF” na janela de impressão. O link compartilhado inclui o conteúdo da versão; trate-o como informação privada.</p></aside>
+  <aside class="preview-area"><div class="preview-label"><span>PRÉVIA DO DOCUMENTO</span><span class="paper-note">A4 · texto selecionável</span></div><article id="preview" class="paper"></article><p class="hint">O PDF é gerado e baixado diretamente pelo navegador. O link compartilhado inclui o conteúdo da versão; trate-o como informação privada.</p></aside>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="libs/jspdf.umd.min.js"></script>
 <script src="app.js"></script>
 </body></html>
