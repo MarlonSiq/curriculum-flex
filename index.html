@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Editor local de currículos personalizados com exportação para PDF.">
+  <title>Currículo Flex</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><strong>Currículo Flex</strong><span>Editor de currículos</span></div><div class="actions"><button id="shareBtn" class="secondary">Copiar link desta versão</button><button id="pdfBtn">Baixar PDF</button></div></header>
+<main class="layout">
+  <section class="editor">
+    <div class="intro"><p class="eyebrow">PERFIL PROFISSIONAL</p><h1>Monte seu currículo</h1><p>Edite as informações, escolha as seções e adapte o conteúdo para cada vaga.</p></div>
+    <details open class="panel"><summary>Dados pessoais</summary><div class="fields" id="personalFields"></div></details>
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">VERSÃO ATUAL</p><h2 id="versionTitle">Meu currículo</h2></div><button id="renameBtn" class="text-btn">Renomear</button></div>
+      <div class="field file-name-field"><label for="fileName">Nome do arquivo PDF</label><input id="fileName" placeholder="Ex.: Curriculo_Marlon_Estagio_Web"></div>
+      <div id="sections" class="sections"></div>
+      <div class="add-row"><input id="newSectionName" placeholder="Nome da nova seção" aria-label="Nome da nova seção"><button id="addSectionBtn" class="secondary">+ Adicionar seção</button></div>
+      <p class="hint">Use ↑ e ↓ para alterar a ordem. Seções ocultas não aparecem no PDF. Você pode editar o texto livremente.</p>
+    </section>
+    <div class="actions bottom-actions"><button id="newVersionBtn" class="secondary">Nova versão</button><button id="resetBtn" class="danger">Restaurar exemplo</button></div>
+    <p id="status" class="status" aria-live="polite">Salvo neste navegador.</p>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </section>
+  <aside class="preview-area"><div class="preview-label"><span>PRÉVIA DO DOCUMENTO</span><span class="paper-note">A4 · texto selecionável</span></div><article id="preview" class="paper"></article><p class="hint">Para gerar o PDF, escolha “Salvar como PDF” na janela de impressão. O link compartilhado inclui o conteúdo da versão; trate-o como informação privada.</p></aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="app.js"></script>
+</body></html>
